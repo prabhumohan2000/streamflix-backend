@@ -1,0 +1,36 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix</title>
+    <meta name="description" content="Premium Video Streaming Platform">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    {{if .User}}
+    <nav class="navbar glass">
+        <a href="/streamflix" class="brand">StreamFlix</a>
+        <div class="nav-links">
+            <a href="/streamflix" class="nav-link">Home</a>
+            <a href="/streamflix/history" class="nav-link">History</a>
+            <div class="nav-link" style="display: flex; align-items: center; gap: 0.8rem;">
+                <img src="{{if .User.AvatarURL}}{{.User.AvatarURL}}{{else}}https://ui-avatars.com/api/?name={{.User.Name}}{{end}}" alt="Avatar" class="avatar">
+                <span>{{.User.Name}}</span>
+            </div>
+            <form action="/logout" method="POST" style="margin:0;">
+                <button type="submit" class="btn btn-outline">Logout</button>
+            </form>
+        </div>
+    </nav>
+    {{end}}
+
+    <main>
+        {{template "content" .}}
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,48 @@
+{{define "content"}}
+<div class="container animate-in">
+    <h1 style="margin-bottom: 2rem;">Watch History</h1>
+    
+    {{if .Histories}}
+    <table class="table-glass animate-in delay-1">
+        <thead>
+            <tr>
+                <th>Video</th>
+                <th>Last Watched</th>
+                <th>Views</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Histories}}
+            <tr>
+                <td>
+                    <a href="/streamflix/watch/{{.DriveFileID}}" class="history-item-title">
+                        <img src="{{if .ThumbnailURL}}{{.ThumbnailURL}}{{else}}https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=160&auto=format&fit=crop{{end}}" alt="{{.VideoTitle}}">
+                        {{.VideoTitle}}
+                    </a>
+                </td>
+                <td>{{.LastWatchedAt.Format "Jan 02, 2006 15:04"}}</td>
+                <td>{{.WatchCount}}</td>
+                <td>
+                    {{if .Completed}}
+                    <span class="badge completed">Completed</span>
+                    {{else}}
+                    <span class="badge">Watching</span>
+                    {{end}}
+                </td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+    {{else}}
+    <div class="glass animate-in delay-1" style="text-align: center; padding: 5rem 2rem; color: var(--text-muted);">
+        <svg viewBox="0 0 24 24" width="64" height="64" style="fill: currentColor; opacity: 0.3; margin-bottom: 1.5rem;">
+            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+        </svg>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-color);">No watch history yet</h3>
+        <p>Start watching some videos to see them appear here.</p>
+        <a href="/streamflix" class="btn" style="margin-top: 1.5rem;">Browse Videos</a>
+    </div>
+    {{end}}
+</div>
+{{end}}

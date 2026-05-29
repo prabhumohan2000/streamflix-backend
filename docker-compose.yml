@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: streamflix-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: streamflix
+      POSTGRES_PASSWORD: streamflix
+      POSTGRES_DB: streamflix
+    ports:
+      - "5432:5432"
+    volumes:
+      - streamflix_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U streamflix -d streamflix"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  streamflix_pg_data:

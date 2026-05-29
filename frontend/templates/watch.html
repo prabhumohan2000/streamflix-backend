@@ -1,0 +1,20 @@
+{{define "content"}}
+<div class="container animate-in">
+    <div class="watch-container">
+        <div class="watch-header">
+            <a href="/streamflix" style="color: var(--text-muted); text-decoration: none; margin-bottom: 1rem; display: inline-block; transition: color 0.3s;" onmouseover="this.style.color='var(--primary-color)'" onmouseout="this.style.color='var(--text-muted)'">← Back to Browse</a>
+            <h1 class="watch-title">{{.Video.Name}}</h1>
+        </div>
+        
+        <div class="player-wrapper delay-1 animate-in">
+            <!-- Drive iframe cross-origin limits timeupdate events, tracking opened serverside, completed on unload -->
+            <iframe src="https://drive.google.com/file/d/{{.Video.ID}}/preview" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+<script>
+    window.addEventListener('beforeunload', () => {
+        navigator.sendBeacon('/api/videos/{{.Video.ID}}/completed');
+    });
+</script>
+{{end}}

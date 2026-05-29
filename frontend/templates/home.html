@@ -1,0 +1,30 @@
+{{define "content"}}
+<div class="container animate-in">
+    <section class="hero delay-1">
+        <h1>Limitless Entertainment</h1>
+        <p>Explore our exclusive collection of movies, TV shows, and original content carefully curated just for you.</p>
+    </section>
+
+    <h2 style="margin-bottom: 1.5rem;" class="animate-in delay-2">Trending Now</h2>
+    <div class="video-grid animate-in delay-3">
+        {{range .Videos}}
+        <a href="/streamflix/watch/{{.ID}}" class="video-card">
+            <div class="thumbnail-wrapper">
+                <img src="{{if .ThumbnailURL}}{{.ThumbnailURL}}{{else}}https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=640&auto=format&fit=crop{{end}}" alt="{{.Name}}" loading="lazy">
+                <div class="play-overlay">
+                    <div class="play-icon">
+                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="video-info">
+                <h3 class="video-title" title="{{.Name}}">{{.Name}}</h3>
+                <div class="video-meta">
+                    <span>{{.CreatedTime.Format "Jan 02, 2006"}}</span>
+                </div>
+            </div>
+        </a>
+        {{end}}
+    </div>
+</div>
+{{end}}

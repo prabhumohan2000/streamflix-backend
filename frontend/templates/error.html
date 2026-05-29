@@ -1,0 +1,9 @@
+{{define "content"}}
+<div class="container animate-in">
+    <div class="glass animate-in delay-1" style="text-align: center; padding: 5rem 2rem; max-width: 640px; margin: 4rem auto;">
+        <h1 style="font-size: 2rem; margin-bottom: 1rem;">Something went wrong</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">{{if .Message}}{{.Message}}{{else}}An unexpected error occurred. Try again in a moment.{{end}}</p>
+        <a href="/streamflix" class="btn">Back to Home</a>
+    </div>
+</div>
+{{end}}
